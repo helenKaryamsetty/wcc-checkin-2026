@@ -1,3 +1,6 @@
 name = "wcc-checkin-2026"
 compatibility_date = "2025-01-01"
-pages_build_output_dir = "dist/wcc-checkin-2026/browser"
+
+[assets]
+directory = "./dist/wcc-checkin-2026/browser"
+not_found_handling = "single-page-application"
