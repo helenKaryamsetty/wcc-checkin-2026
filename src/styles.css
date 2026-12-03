@@ -1,1 +1,36 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --red: #c8102e;
+  --pad: clamp(14px, 4vw, 36px);
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-body: 'Poppins', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-body);
+  color: #3a1c14;
+  background-color: #fbe3cf;
+  background-image: radial-gradient(circle at 30px 40px, #fff 0 2px, #efc69a 2.5px, transparent 4px), linear-gradient(#fff8ef, #f8d9bf);
+  background-size: 110px 110px, auto;
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .6; }
+button:focus-visible, input:focus-visible { outline: 3px solid #a34a24; outline-offset: 3px; }
+/*
+ * Specificity note: carnival-header.component.css rules carry an Angular
+ * `[_ngcontent-*]` attribute selector, which ties the specificity of a plain
+ * `.desk-hero .foo` selector here. Ties resolve by source order, and the
+ * component stylesheet loads after this one, so it would silently win.
+ * Qualifying with the host element name adds one extra specificity point
+ * so these compact overrides always apply, on every screen size.
+ */
+app-carnival-header.desk-hero .bow { width: clamp(120px, 30vw, 160px); margin-top: -28px; }
+app-carnival-header.desk-hero .presents { font-size: .75rem; }
+app-carnival-header.desk-hero .ribbon, app-carnival-header.desk-hero .scene-wrap { display: none; }
+app-carnival-header.desk-hero .womens { font-size: 1.35rem; margin-top: .5rem; }
+app-carnival-header.desk-hero .xmas { font-size: clamp(2.6rem, 11vw, 3.3rem); }
+app-carnival-header.desk-hero .carnival { font-size: 1rem; }

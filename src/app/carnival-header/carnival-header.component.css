@@ -1,0 +1,163 @@
+:host { display: block; }
+
+.hero { position: relative; text-align: center; }
+
+/* The bow pokes out above the gold arch, exactly like the flyer. */
+.bow {
+  display: block;
+  width: clamp(210px, 54%, 400px);
+  height: auto;
+  margin: calc(-1 * clamp(36px, 9vw, 70px)) auto 0;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 10px 10px rgba(120, 10, 30, .28));
+  transform-origin: 50% 25%;
+  animation: sway 7s ease-in-out infinite;
+}
+@keyframes sway { 50% { transform: rotate(1.4deg); } }
+
+.presents {
+  margin: .3rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .3em;
+  color: #3a1c14;
+  font-size: clamp(.95rem, 3.9vw, 1.75rem);
+}
+.presents small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .9rem;
+  margin-top: .3rem;
+  font-size: .6em;
+  letter-spacing: .42em;
+  color: #6b3b2b;
+}
+.presents small::before,
+.presents small::after {
+  content: '';
+  width: clamp(34px, 13vw, 120px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9524f);
+}
+.presents small::after { transform: scaleX(-1); }
+
+/* Gold ribbon with a folded tail behind each end. */
+.ribbon {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  margin: clamp(.7rem, 2.4vw, 1.2rem) 0 clamp(.2rem, 1vw, .5rem);
+  padding: 0 clamp(10px, 3vw, 28px);
+  filter: drop-shadow(0 8px 8px rgba(150, 90, 10, .28));
+}
+.ribbon span {
+  display: block;
+  padding: .5em clamp(.9rem, 5vw, 2.8rem);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: clamp(.82rem, 4.2vw, 1.8rem);
+  color: #4a2808;
+  background: linear-gradient(180deg, #fbe7a8 0%, #e8b955 48%, #f6d98a 100%);
+  border-block: 1px solid rgba(255, 255, 255, .6);
+}
+.ribbon::before,
+.ribbon::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  bottom: -9px;
+  width: clamp(34px, 7vw, 56px);
+  z-index: -1;
+  background: linear-gradient(180deg, #c98d2c, #9b6618);
+}
+.ribbon::before { left: 0; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 26% 50%); }
+.ribbon::after { right: 0; clip-path: polygon(0 0, 100% 0, 74% 50%, 100% 100%, 0 100%); }
+
+.title { margin: 0; line-height: 1; font-weight: 400; }
+.title span { display: block; }
+
+.womens {
+  margin-top: clamp(.3rem, 2vw, .9rem);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: clamp(1.9rem, 8vw, 3.5rem);
+  color: #7d0f26;
+}
+.xmas {
+  margin: clamp(-.5rem, -1vw, -.1rem) 0 clamp(-.2rem, -.5vw, 0);
+  padding-block: .04em;
+  font-family: var(--font-script);
+  font-size: clamp(4.6rem, 23vw, 9.6rem);
+  line-height: .95;
+  color: var(--red);
+  -webkit-text-stroke: 1.2px var(--red);
+  text-shadow: 0 2px 0 #fff, 0 10px 18px rgba(176, 16, 42, .28);
+}
+.carnival {
+  position: relative;
+  display: inline-block !important;
+  padding: .45em 1.7em .4em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .42em;
+  text-indent: .42em;
+  font-size: clamp(1.4rem, 6.6vw, 2.9rem);
+  color: #4a2412;
+}
+.carnival::before,
+.carnival::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: .8em;
+  border: 2px solid transparent;
+}
+.carnival::before {
+  top: 0;
+  border-top-color: #d9a441;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.carnival::after {
+  bottom: 0;
+  border-bottom-color: #d9a441;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+/* On narrow screens the scene is cropped from the sides so the tent stays big. */
+.scene-wrap {
+  overflow: hidden;
+  margin: .2rem calc(-1 * var(--pad)) 0;
+  -webkit-mask-image: linear-gradient(#000 86%, transparent);
+  mask-image: linear-gradient(#000 86%, transparent);
+}
+.scene {
+  display: block;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  min-width: 440px;
+  height: auto;
+}
+.bulbs { animation: glow 2.8s ease-in-out infinite; }
+@keyframes glow { 50% { opacity: .72; } }
+.sparkles use { animation: twinkle 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.sparkles use:nth-child(2) { animation-delay: .5s; }
+.sparkles use:nth-child(3) { animation-delay: 1s; }
+.sparkles use:nth-child(4) { animation-delay: 1.4s; }
+.sparkles use:nth-child(5) { animation-delay: 1.9s; }
+.sparkles use:nth-child(6) { animation-delay: .8s; }
+@keyframes twinkle { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bow, .bulbs, .sparkles use { animation: none; }
+}

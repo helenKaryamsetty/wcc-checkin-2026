@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:wcc-checkin-2026": "node dist/wcc-checkin-2026/server/server.mjs"
+    "serve:ssr:wcc-checkin-2026": "node dist/wcc-checkin-2026/server/server.mjs",
+    "deploy:cloudflare": "ng build && wrangler pages deploy dist/wcc-checkin-2026/browser --project-name=wcc-checkin-2026"
   },
   "private": true,
   "dependencies": {
@@ -21,6 +22,8 @@
     "@angular/platform-server": "^18.2.0",
     "@angular/router": "^18.2.0",
     "@angular/ssr": "^18.2.21",
+    "@supabase/supabase-js": "2.49.4",
+    "@zxing/browser": "0.1.5",
     "express": "^4.18.2",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
@@ -39,6 +42,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "~5.5.2"
+    "typescript": "~5.5.2",
+    "wrangler": "^3.114.17"
   }
 }
